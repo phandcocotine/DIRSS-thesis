@@ -1,0 +1,66 @@
+{
+  "name": "disciplinary-review-support-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop wrapper for the local disciplinary review support system.",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "local.thesis.disciplinary-review-support",
+    "productName": "Disciplinary Review Support",
+    "files": [
+      "main.cjs",
+      "backend-startup.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../icons/logo.png",
+        "to": "icons/logo.png"
+      },
+      {
+        "from": "../backend/dist/backend-server",
+        "to": "backend"
+      },
+      {
+        "from": "../frontend/dist",
+        "to": "frontend/dist"
+      },
+      {
+        "from": "../backend/models",
+        "to": "backend/models"
+      },
+      {
+        "from": "../backend/bin",
+        "to": "backend/bin"
+      },
+      {
+        "from": "../ml/audio/models/audio_best_model.pth",
+        "to": "ml/audio/models/audio_best_model.pth"
+      },
+      {
+        "from": "../ml/facial/models/facial_optimized_rf_model.pkl",
+        "to": "ml/facial/models/facial_optimized_rf_model.pkl"
+      },
+      {
+        "from": "../ml/fusion/backend_events_export.json",
+        "to": "ml/fusion/backend_events_export.json"
+      },
+      {
+        "from": "../pretrained_models/spkrec-ecapa-voxceleb",
+        "to": "pretrained_models/spkrec-ecapa-voxceleb"
+      }
+    ],
+    "win": {
+      "target": "dir",
+      "signAndEditExecutable": false
+    }
+  }
+}

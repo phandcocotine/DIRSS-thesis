@@ -1,0 +1,41 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite
+*.db
+backend/data/app.db
+backend/data/exports/
+backend/data/session_clips/
+frontend/node_modules/
+frontend/dist/
+desktop/node_modules/
+desktop/dist/
+desktop/out/
+backend/build/
+backend/dist/
+backend/runtime/
+runtime/
+
+# Keep local environment variables out of GitHub.
+.env
+.cache/
+.DS_Store
+datasets/
+
+# Local training inputs and outputs
+ml/audio/features/
+ml/facial/features/
+ml/audio/logs/
+ml/facial/logs/
+ml/audio/models/
+ml/facial/models/
+training-output/
+
+# Offline runtime resources supplied separately from source.
+/backend/models/
+/backend/bin/
+/pretrained_models/
+.env.*
+!.env.example
+.pytest_cache/

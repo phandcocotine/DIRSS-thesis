@@ -1,0 +1,118 @@
+[
+  {
+    "event_id": "fusion_evt_001",
+    "session_id": "SESSION_PLACEHOLDER",
+    "timestamp": 12.0,
+    "duration": 3.4,
+    "event_type": "correlated_behavioral_response",
+    "user_facing_label": "synchronized facial-vocal response pattern",
+    "confidence": 0.765,
+    "priority": "high",
+    "source": "rule_based_fusion",
+    "review_start_time": 10.0,
+    "review_end_time": 17.4,
+    "related_child_events": [
+      {
+        "timestamp": 12.0,
+        "duration": 1.2,
+        "type": "facial",
+        "confidence": 0.72,
+        "label": "brief facial movement pattern",
+        "source": "facial_model"
+      },
+      {
+        "timestamp": 13.4,
+        "duration": 2.0,
+        "type": "audio",
+        "confidence": 0.81,
+        "label": "vocal response pattern detected",
+        "source": "audio_model"
+      }
+    ],
+    "reason": "segment recommended for review based on synchronized facial-vocal response pattern",
+    "notes": "Offline rule-based fusion export for review support."
+  },
+  {
+    "event_id": "fusion_evt_002",
+    "session_id": "SESSION_PLACEHOLDER",
+    "timestamp": 30.5,
+    "duration": 0.8,
+    "event_type": "behavioral_signal_detected",
+    "user_facing_label": "facial response pattern detected",
+    "confidence": 0.64,
+    "priority": "normal",
+    "source": "facial_model",
+    "review_start_time": 28.5,
+    "review_end_time": 33.3,
+    "related_child_events": [
+      {
+        "timestamp": 30.5,
+        "duration": 0.8,
+        "type": "facial",
+        "confidence": 0.64,
+        "label": "facial response pattern detected",
+        "source": "facial_model"
+      }
+    ],
+    "reason": "segment recommended for review based on facial response pattern detected",
+    "notes": "Offline rule-based fusion export for review support."
+  },
+  {
+    "event_id": "fusion_evt_003",
+    "session_id": "SESSION_PLACEHOLDER",
+    "timestamp": 36.0,
+    "duration": 1.4,
+    "event_type": "vocal_response_detected",
+    "user_facing_label": "vocal response pattern detected",
+    "confidence": 0.58,
+    "priority": "normal",
+    "source": "audio_model",
+    "review_start_time": 34.0,
+    "review_end_time": 39.4,
+    "related_child_events": [
+      {
+        "timestamp": 36.0,
+        "duration": 1.4,
+        "type": "audio",
+        "confidence": 0.58,
+        "label": "vocal response pattern detected",
+        "source": "audio_model"
+      }
+    ],
+    "reason": "segment recommended for review based on vocal response pattern detected",
+    "notes": "Offline rule-based fusion export for review support."
+  },
+  {
+    "event_id": "fusion_evt_004",
+    "session_id": "SESSION_PLACEHOLDER",
+    "timestamp": 47.0,
+    "duration": 2.7,
+    "event_type": "correlated_behavioral_response",
+    "user_facing_label": "cross-modal response pattern observed",
+    "confidence": 0.73,
+    "priority": "high",
+    "source": "rule_based_fusion",
+    "review_start_time": 45.0,
+    "review_end_time": 51.7,
+    "related_child_events": [
+      {
+        "timestamp": 47.0,
+        "duration": 1.5,
+        "type": "facial",
+        "confidence": 0.69,
+        "label": "brief facial movement pattern",
+        "source": "facial_model"
+      },
+      {
+        "timestamp": 48.6,
+        "duration": 1.1,
+        "type": "audio",
+        "confidence": 0.77,
+        "label": "vocal response pattern detected",
+        "source": "audio_model"
+      }
+    ],
+    "reason": "segment recommended for review based on cross-modal response pattern observed",
+    "notes": "Offline rule-based fusion export for review support."
+  }
+]

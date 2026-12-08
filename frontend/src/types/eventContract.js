@@ -1,0 +1,36 @@
+export const allowedNeutralDisplayLabels = [
+  "behavioral signal detected",
+  "facial movement signal",
+  "vocal response detected",
+  "elevated vocal response",
+  "low-energy vocal response",
+  "vocal tension indicator",
+  "voice activity change",
+  "neutral vocal pattern",
+  "long pause observed",
+  "silence pattern observed",
+  "correlated response observed",
+  "potential behavioral response event",
+  "segment recommended for review",
+  "question marker",
+];
+
+export const bannedUiLabels = [
+  "lie detected",
+  "lying",
+  "guilty",
+  "dishonest",
+  "deceptive",
+  "truthful",
+  "truthfulness",
+  "anger",
+  "angry",
+  "fear",
+  "sadness",
+  "sad",
+  "disgust",
+  "happy",
+  "emotion detected",
+  "criminal",
+];
+
