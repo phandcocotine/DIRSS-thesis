@@ -49,7 +49,7 @@ These are the checkpoints the app loads for vocal and facial events. Once the fi
 
 ### Remaining offline resources
 
-Copy these resources from a prepared `dirss` folder. The commands after the table can fetch the two transcription models.
+Run these PowerShell commands once from the cloned repository root, with internet access and the Python environment from the setup section installed. The app uses the resulting files offline. If you already have a prepared `dirss` folder, you can copy the same paths from it.
 
 | Path | Resource |
 | --- | --- |
@@ -59,7 +59,62 @@ Copy these resources from a prepared `dirss` folder. The commands after the tabl
 | `pretrained_models/spkrec-ecapa-voxceleb/` | Speaker-matching weights and configuration |
 | `backend/bin/ffmpeg.exe` | Local media processing |
 
-On a connected preparation machine, `python tools/download_whisper_model.py` fetches the default Whisper files. Use `python tools/download_qwen_asr.py --destination backend/models/Qwen3-ASR-0.6B` to prepare the Qwen fallback. Keep the model files together.
+#### Whisper Medium and Qwen ASR
+
+Run both commands for desktop packaging. For development, Whisper Medium is the default and Qwen ASR is the optional fallback.
+
+```powershell
+.\.venv\Scripts\python.exe .\tools\download_whisper_model.py --target .\backend\models\faster-whisper-medium
+.\.venv\Scripts\python.exe .\tools\download_qwen_asr.py --destination .\backend\models\Qwen3-ASR-0.6B
+```
+
+#### Report model and speaker model
+
+The speaker model's `label_encoder.txt` downloads as `label_encoder.ckpt` to match SpeechBrain's local checkpoint filename. [Qwen report model](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/main/qwen2.5-1.5b-instruct-q4_k_m.gguf), [SpeechBrain speaker model](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/tree/main)
+
+```powershell
+$speakerDir = 'pretrained_models/spkrec-ecapa-voxceleb'
+New-Item -ItemType Directory -Force -Path 'backend/models', $speakerDir | Out-Null
+
+$reportFile = 'qwen2.5-1.5b-instruct-q4_k_m.gguf'
+$reportSource = 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main'
+Invoke-WebRequest -UseBasicParsing -Uri "$reportSource/$reportFile" -OutFile "backend/models/$reportFile"
+
+$speakerSource = 'https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/main'
+$speakerFiles = @('hyperparams.yaml', 'classifier.ckpt', 'embedding_model.ckpt', 'mean_var_norm_emb.ckpt')
+foreach ($file in $speakerFiles) {
+    Invoke-WebRequest -UseBasicParsing -Uri "$speakerSource/$file" -OutFile (Join-Path $speakerDir $file)
+}
+Invoke-WebRequest -UseBasicParsing -Uri "$speakerSource/label_encoder.txt" -OutFile (Join-Path $speakerDir 'label_encoder.ckpt')
+```
+
+#### FFmpeg for Windows
+
+This extracts `ffmpeg.exe` from the 64-bit Windows Essentials build into `backend/bin/`. [FFmpeg Windows downloads](https://ffmpeg.org/download.html#build-windows), [Gyan release builds](https://www.gyan.dev/ffmpeg/builds/#release-builds)
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'backend/bin' | Out-Null
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$ffmpegZip = Join-Path $env:TEMP ("dirss-ffmpeg-" + [guid]::NewGuid() + ".zip")
+$ffmpegSource = 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip'
+try {
+    Invoke-WebRequest -UseBasicParsing -Uri $ffmpegSource -OutFile $ffmpegZip -ErrorAction Stop
+    $archive = [IO.Compression.ZipFile]::OpenRead($ffmpegZip)
+    try {
+        $entry = $archive.Entries | Where-Object Name -eq 'ffmpeg.exe' | Select-Object -First 1
+        if (-not $entry) { throw 'ffmpeg.exe is missing from the archive.' }
+        $destination = Join-Path (Resolve-Path 'backend/bin').Path 'ffmpeg.exe'
+        [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $destination, $false)
+    }
+    finally {
+        $archive.Dispose()
+    }
+}
+finally {
+    if (Test-Path -LiteralPath $ffmpegZip) { Remove-Item -LiteralPath $ffmpegZip }
+}
+.\backend\bin\ffmpeg.exe -version
+```
 
 Build the unpacked Windows desktop app from the root:
 
