@@ -36,7 +36,7 @@ The template points to `runtime/app.db`. Keep `.env` for local overrides and set
 
 ## Offline resources and desktop builds
 
-The local `dirss` copy has its runtime resources. After cloning the source, copy the approved weights and FFmpeg from that local copy or an approved offline release into these project-relative paths.
+The local `dirss` copy already has the offline runtime resources. For a fresh clone, download `audio_best_model.pth` and `facial_optimized_rf_model.pkl` from the [DIRSS trained-model release](https://github.com/phandcocotine/DIRSS-thesis/releases/tag/v0.1.0). Put them in the first two paths below. Copy the remaining offline resources and FFmpeg from a prepared local copy or use the preparation instructions below.
 
 | Path | Resource |
 | --- | --- |
