@@ -1,8 +1,4 @@
-const DEV_API_HOST = window.location.hostname === "localhost" ? "localhost" : "127.0.0.1";
-const DEFAULT_API_BASE_URL =
-  window.location.port === "5173" ? `http://${DEV_API_HOST}:8000` : window.location.origin;
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? DEFAULT_API_BASE_URL;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? window.location.origin;
 
 function getAuthHeaders() {
   try {
