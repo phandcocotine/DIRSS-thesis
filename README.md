@@ -36,12 +36,23 @@ The template points to `runtime/app.db`. Keep `.env` for local overrides and set
 
 ## Offline resources and desktop builds
 
-The local `dirss` copy already has the offline runtime resources. For a fresh clone, download `audio_best_model.pth` and `facial_optimized_rf_model.pkl` from the [DIRSS trained-model release](https://github.com/phandcocotine/DIRSS-thesis/releases/tag/v0.1.0). Put them in the first two paths below. Copy the remaining offline resources and FFmpeg from a prepared local copy or use the preparation instructions below.
+### Download the trained models after cloning
+
+`git clone` includes the source code and model folders. Download the two trained checkpoints separately from [DIRSS v0.1.0 → Assets](https://github.com/phandcocotine/DIRSS-thesis/releases/tag/v0.1.0). Sign in to GitHub with an account that has access to the repository.
+
+| Download | Save to this path inside the clone |
+| --- | --- |
+| [Vocal model](https://github.com/phandcocotine/DIRSS-thesis/releases/download/v0.1.0/audio_best_model.pth) | `ml/audio/models/audio_best_model.pth` |
+| [Facial model](https://github.com/phandcocotine/DIRSS-thesis/releases/download/v0.1.0/facial_optimized_rf_model.pkl) | `ml/facial/models/facial_optimized_rf_model.pkl` |
+
+These are the checkpoints the app loads for vocal and facial events. Once the files are in place, you can use the trained models without retraining.
+
+### Remaining offline resources
+
+Copy these resources from a prepared `dirss` folder. The commands after the table can fetch the two transcription models.
 
 | Path | Resource |
 | --- | --- |
-| `ml/audio/models/audio_best_model.pth` | Deployed vocal CNN |
-| `ml/facial/models/facial_optimized_rf_model.pkl` | Deployed facial Random Forest |
 | `backend/models/faster-whisper-medium/` | CTranslate2 Whisper Medium model and tokenizer files |
 | `backend/models/Qwen3-ASR-0.6B/` | Optional local transcription fallback for development, included in desktop builds |
 | `backend/models/qwen2.5-1.5b-instruct-q4_k_m.gguf` | Local report-writing model |
